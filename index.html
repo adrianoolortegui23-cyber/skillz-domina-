@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>@SkillZ Panel</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+  body,html{height:100%;background:#0a0a0a;color:#fff;}
+  #particles-js{position:fixed;width:100%;height:100%;z-index:-1;}
+  .container{
+    max-width:500px;margin:40px auto;
+    background:rgba(30,30,30,0.9);
+    border-radius:16px;padding:24px;
+    box-shadow:0 0 20px rgba(0,0,0,.6);
+  }
+  h1{text-align:center;color:#ff2d55;margin-bottom:20px;font-size:2rem;}
+  nav{display:flex;justify-content:space-around;margin-bottom:20px;}
+  nav button{
+    flex:1;margin:0 4px;padding:10px;
+    background:#333;color:#fff;border:none;border-radius:8px;
+    cursor:pointer;font-weight:bold;
+    transition:background .3s;
+  }
+  nav button.active,nav button:hover{background:#ff2d55;}
+  section{display:none;}
+  section.active{display:block;}
+  .toggle-row{
+    display:flex;justify-content:space-between;align-items:center;
+    background:#2b2b2b;padding:12px;margin-bottom:12px;border-radius:10px;
+  }
+  .switch{
+    width:50px;height:26px;background:#555;border-radius:13px;
+    position:relative;cursor:pointer;transition:background .3s;
+  }
+  .switch .knob{
+    width:22px;height:22px;background:#fff;border-radius:50%;
+    position:absolute;top:2px;left:2px;transition:transform .3s;
+  }
+  .switch.on{background:#ff2d55;}
+  .switch.on .knob{transform:translateX(24px);}
+  input[type=range]{width:100%;}
+  select{
+    width:100%;padding:8px;margin-top:8px;
+    background:#2b2b2b;color:#fff;border:none;border-radius:8px;
+  }
+  .btn{
+    width:100%;padding:14px;margin-top:20px;
+    background:#ff2d55;border:none;color:#fff;
+    font-size:1rem;font-weight:bold;border-radius:10px;cursor:pointer;
+  }
+  .btn:hover{background:#ff476b;}
+  footer{margin-top:20px;text-align:center;color:#bbb;font-size:.9rem;}
+  footer a{color:#ff2d55;text-decoration:none;}
+</style>
+</head>
+<body>
+<div id="particles-js"></div>
+
+<div class="container">
+  <h1>@SkillZ</h1>
+
+  <nav>
+    <button id="tab-ajustes" class="active">Ajustes</button>
+    <button id="tab-generador">Generador</button>
+  </nav>
+
+  <section id="ajustes" class="active">
+    <div class="toggle-row">
+      <span>Modo Rendimiento</span>
+      <div class="switch" id="sw-rend"></div>
+    </div>
+    <div class="toggle-row">
+      <span>Aumentar FPS</span>
+      <input type="range" id="fpsRange" min="30" max="120" value="60" step="5">
+    </div>
+    <button class="btn" onclick="abrirFF()">Abrir Free Fire</button>
+  </section>
+
+  <section id="generador">
+    <label>Sistema operativo:</label>
+    <select id="so">
+      <option>Android</option>
+      <option>iPhone</option>
+    </select>
+    <label>Marca de dispositivo:</label>
+    <select id="marca">
+      <option>Xiaomi</option>
+      <option>Samsung</option>
+      <option>Motorola</option>
+      <option>Infinix</option>
+      <option>Tecno</option>
+      <option>Honor</option>
+      <option>iPhone</option>
+    </select>
+  </section>
+
+  <footer>
+    Sígueme en TikTok: <a href="https://www.tiktok.com/@skillz_fff" target="_blank">@skillz_fff</a>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+  // Tabs
+  const tabAjustes=document.getElementById('tab-ajustes');
+  const tabGen=document.getElementById('tab-generador');
+  const secAjustes=document.getElementById('ajustes');
+  const secGen=document.getElementById('generador');
+  tabAjustes.onclick=()=>{tabAjustes.classList.add('active');tabGen.classList.remove('active');secAjustes.classList.add('active');secGen.classList.remove('active');}
+  tabGen.onclick=()=>{tabGen.classList.add('active');tabAjustes.classList.remove('active');secGen.classList.add('active');secAjustes.classList.remove('active');}
+
+  // Switch
+  document.getElementById('sw-rend').onclick=function(){
+    this.classList.toggle('on');
+  }
+
+  // Free Fire link
+  function abrirFF(){
+    window.location.href = "intent://garena.freefire#Intent;scheme=freefire;package=com.dts.freefireth;end";
+  }
+
+  // Particles
+  particlesJS("particles-js", {
+    particles: {
+      number: { value: 80 },
+      size: { value: 2 },
+      color: { value: "#ffffff" },
+      line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.2, width: 1 },
+      move: { enable: true, speed: 1 }
+    }
+  });
+</script>
+</body>
+</html>
